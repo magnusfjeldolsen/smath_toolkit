@@ -1,0 +1,742 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?application progid="SMath Solver" version="1.3.0.9126"?>
+<worksheet xmlns="http://smath.info/schemas/worksheet/1.0">
+  <settings ppi="96">
+    <identity>
+      <id>326dd459-d5c2-48fd-81b5-f9c0111f9136</id>
+      <revision>2</revision>
+    </identity>
+    <calculation>
+      <precision>4</precision>
+      <exponentialThreshold>5</exponentialThreshold>
+      <trailingZeros>false</trailingZeros>
+      <significantDigitsMode>false</significantDigitsMode>
+      <mixedNumbers>false</mixedNumbers>
+      <roundingMode>0</roundingMode>
+      <approximateEqualAccuracy>3</approximateEqualAccuracy>
+      <fractions>decimal</fractions>
+    </calculation>
+    <pageModel active="false" viewMode="2" printGrid="false" printAreas="true" simpleEqualsOnly="false" printBackgroundImages="true" hideElementsHighlightings="false">
+      <paper id="1" orientation="Portrait" width="850" height="1100" />
+      <margins left="39" right="39" top="49" bottom="49" />
+      <header alignment="Center" color="#a9a9a9">&amp;[DATE] &amp;[TIME] - &amp;[FILENAME]</header>
+      <footer alignment="Center" color="#a9a9a9">&amp;[PAGENUM] / &amp;[COUNT]</footer>
+      <backgrounds />
+    </pageModel>
+    <dependencies>
+      <assembly name="SMath Core" version="1.73.9126.0" guid="a37cba83-b69c-4c71-9992-55ff666763bd" />
+      <assembly name="MathRegion" version="1.73.9126.0" guid="02f1ab51-215b-466e-a74d-5d8b1cf85e8d" />
+      <assembly name="SpecialFunctions" version="1.73.9126.0" guid="2814e667-4e12-48b1-8d51-194e480eabc5" />
+      <assembly name="TextRegion" version="1.73.9126.0" guid="485d28c5-349a-48b6-93be-12a35a1c1e39" />
+    </dependencies>
+  </settings>
+  <regions type="content">
+    <region left="18" top="9" width="234" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p bold="true">DEMO — alle metoder i smath-toolkit</p>
+        </content>
+      </text>
+    </region>
+    <region left="18" top="63" width="725" height="38" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>Hvert felt nedenfor bruker en API-metode eller et nytt syntaks-element. Åpne arket i SMath og sjekk at verdiene til høyre regnes ut.</p>
+        </content>
+      </text>
+    </region>
+    <region left="18" top="108" width="224" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p bold="true">►  1  Tall, enheter og grunnregning</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="153" width="46" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">a</e>
+          <e type="operand">3</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="162" width="124" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>dimensjonsløst tall</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="198" width="46" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">b</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="198" width="124" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>dimensjonsløst tall</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="234" width="58" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">L</e>
+          <e type="operand">5</e>
+          <e type="operand" style="unit">m</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="234" width="121" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>lengde med enhet</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="270" width="74" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">F</e>
+          <e type="operand">10</e>
+          <e type="operand" style="unit">kN</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="279" width="107" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>kraft med enhet</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="315" width="108" height="35" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">c</e>
+          <e type="operand">a</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operand">b</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">+</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="315" width="126" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>potens + sqrt  -&gt;  5</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="351" width="103" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">neg</e>
+          <e type="operand">b</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">a</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="360" width="123" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>unær minus  -&gt;  -1</p>
+        </content>
+      </text>
+    </region>
+    <region left="18" top="396" width="208" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p bold="true">►  2  Funksjoner (variabel aritet)</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="432" width="82" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">α</e>
+          <e type="operand">30</e>
+          <e type="operand" style="unit">deg</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="441" width="151" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>vinkel — ny enhet 'deg'</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="477" width="114" height="26" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">dx</e>
+          <e type="operand">L</e>
+          <e type="operand">α</e>
+          <e type="function" args="1">cos</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="477" width="103" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>cos  -&gt;  4.33 m</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="513" width="114" height="26" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">dy</e>
+          <e type="operand">L</e>
+          <e type="operand">α</e>
+          <e type="function" args="1">sin</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="522" width="91" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>sin  -&gt;  2.5 m</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="558" width="177" height="26" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">r2</e>
+          <e type="operand">3.14159</e>
+          <e type="operand">2</e>
+          <e type="function" args="2">round</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="558" width="202" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>round med 2 argument  -&gt;  3.14</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="594" width="159" height="26" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">r0</e>
+          <e type="operand">3.14159</e>
+          <e type="function" args="1">round</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="603" width="183" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>round med 1 argument  -&gt;  3</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="639" width="141" height="26" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">mn</e>
+          <e type="operand">a</e>
+          <e type="operand">b</e>
+          <e type="operand">c</e>
+          <e type="function" args="3">min</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="639" width="171" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>min med 3 argument  -&gt;  3</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="675" width="80" height="26" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">ab</e>
+          <e type="operand">neg</e>
+          <e type="function" args="1">abs</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="684" width="70" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>abs  -&gt;  1</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="720" width="119" height="26" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">sg</e>
+          <e type="operand">neg</e>
+          <e type="function" args="1">sign</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="720" width="77" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>sign  -&gt;  -1</p>
+        </content>
+      </text>
+    </region>
+    <region left="18" top="756" width="243" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p bold="true">►  3  Logikk og sammenligning  ( &amp;  | )</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="801" width="62" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">x</e>
+          <e type="operand">3.5</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="801" width="64" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>testverdi</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="837" width="311" height="74" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">Sjekk.intervall</e>
+          <e type="operand">x</e>
+          <e type="operand">3</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operand">x</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand" style="string">i intervallet (3,4)</e>
+          <e type="operand" style="string">utenfor</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="414" top="846" width="239" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>logisk OG mellom to sammenligninger</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="882" width="310" height="74" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">Sjekk.eller</e>
+          <e type="operand">a</e>
+          <e type="operand">b</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operand">c</e>
+          <e type="operand">b</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operator" args="2">|</e>
+          <e type="operand" style="string">minst en stoerre enn b</e>
+          <e type="operand" style="string">ingen</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="414" top="882" width="94" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>logisk ELLER</p>
+        </content>
+      </text>
+    </region>
+    <region left="18" top="918" width="196" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p bold="true">►  4  Matriser  (ws.matrix + el)</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="963" width="75" height="45" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">K</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="operand">3</e>
+          <e type="operand">2</e>
+          <e type="operand">2</e>
+          <e type="operand">2</e>
+          <e type="function" args="6">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="963" width="171" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>2x2 enhetsmatrise (radvis)</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1017" width="80" height="45" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">v</e>
+          <e type="operand">F</e>
+          <e type="operand">2</e>
+          <e type="operand">F</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1026" width="122" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>kolonnevektor 2x1</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1080" width="111" height="33" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">K11</e>
+          <e type="operand">K</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">3</e>
+        </result>
+      </math>
+    </region>
+    <region left="297" top="1080" width="143" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>elementoppslag  -&gt;  1</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1116" width="79" height="33" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">v2</e>
+          <e type="operand">v</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1116" width="161" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>andre element  -&gt;  20 kN</p>
+        </content>
+      </text>
+    </region>
+    <region left="18" top="1152" width="267" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p bold="true">►  5  Liten kapasitetssjekk (realistisk bruk)</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1197" width="89" height="30" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">b.w</e>
+          <e type="operand">300</e>
+          <e type="operand" style="unit">mm</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1206" width="90" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>bjelkebredde</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1242" width="82" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">h</e>
+          <e type="operand">500</e>
+          <e type="operand" style="unit">mm</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1242" width="86" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>bjelkehøyde</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1278" width="87" height="56" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">W</e>
+          <e type="operand">b.w</e>
+          <e type="operand">h</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">6</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1278" width="172" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>elastisk motstandsmoment</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1323" width="107" height="41" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">f.yd</e>
+          <e type="operand">355</e>
+          <e type="operand" style="unit">MPa</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1.05</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1323" width="108" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>dim. flytegrense</p>
+        </content>
+      </text>
+    </region>
+    <region left="297" top="1359" width="116" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>momentkapasitet</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1368" width="213" height="30" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">M.Rd</e>
+          <e type="operand">f.yd</e>
+          <e type="operand">W</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+        <contract>
+          <e type="operand" style="unit">kN</e>
+          <e type="operand" style="unit">m</e>
+          <e type="operator" args="2">*</e>
+        </contract>
+        <result action="numeric">
+          <e type="operand">4226.1905</e>
+        </result>
+      </math>
+    </region>
+    <region left="27" top="1404" width="99" height="30" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">M.Ed</e>
+          <e type="operand">40</e>
+          <e type="operand" style="unit">kN</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand" style="unit">m</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1404" width="91" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>dim. moment</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1440" width="364" height="80" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">Sjekk.moment</e>
+          <e type="operand">M.Ed</e>
+          <e type="operand">M.Rd</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="operand" style="string">OK - kapasitet tilstrekkelig</e>
+          <e type="operand" style="string">IKKE OK</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="414" top="1440" width="125" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>krav  M.Ed &lt; M.Rd</p>
+        </content>
+      </text>
+    </region>
+    <region left="18" top="1530" width="208" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p bold="true">►  6  Oppsummering  (ws.show)</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1602" width="20" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">c</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1602" width="76" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>hypotenus</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1638" width="28" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">mn</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1638" width="104" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>minste av a,b,c</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1674" width="36" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">K11</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="1674" width="145" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>matriseelement K(1,1)</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1719" width="96" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">v2</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">20000</e>
+          <e type="operand" style="unit">N</e>
+          <e type="operator" args="2">*</e>
+        </result>
+      </math>
+    </region>
+    <region left="297" top="1728" width="124" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>vektorelement v(2)</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1755" width="144" height="39" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">M.Rd</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">4.2262</e>
+          <e type="operand">10</e>
+          <e type="operand">6</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand" style="unit">J</e>
+          <e type="operator" args="2">*</e>
+        </result>
+      </math>
+    </region>
+    <region left="297" top="1764" width="116" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>momentkapasitet</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="1800" width="346" height="30" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">Sjekk.moment</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK - kapasitet tilstrekkelig</e>
+        </result>
+      </math>
+    </region>
+    <region left="297" top="1800" width="104" height="23" color="#000000" fontSize="10">
+      <text lang="eng" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>kapasitetssjekk</p>
+        </content>
+      </text>
+    </region>
+  </regions>
+</worksheet>

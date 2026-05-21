@@ -1,0 +1,8 @@
+# Lokalt korpus av ekte SMath-filer - IKKE publiser (kan inneholde
+# prosjekt-/klientsensitivt materiale). Skanneren tar en mappe som argument,
+# saa korpuset trengs ikke i repoet.
+sample-sm/
+
+# Python
+__pycache__/
+*.pyc
