@@ -67,13 +67,13 @@ python pdf_to_markdown.py rapport.pdf --kapittel 4 -o kap4.md
 
 | Metode | Beskrivelse |
 |--------|-------------|
-| `Worksheet(tittel=None, units=None, ppi=96)` | Nytt regneark. `units` overstyrer enhetslista. |
+| `Worksheet(tittel=None, units=None, ppi=96, auto_eval=True, gap=14)` | Nytt regneark. `units` overstyrer enhetslista. `auto_eval` evaluerer alle beregnede verdier. `gap` er loddrett luft etter hver region. |
 | `.heading(tekst)` | Seksjonsoverskrift. |
 | `.text(tekst, bold=False)` | Fritt tekstfelt. |
-| `.assign("navn := uttrykk", unit=None, comment=None)` | Beregningslinje. `unit` styrer visningsenhet. |
+| `.assign("navn := uttrykk", unit=None, comment=None, evaluate=None)` | Beregningslinje. `unit` styrer visningsenhet. `evaluate` (standard `auto_eval`) viser `navn = verdi` på egen linje under. |
 | `.show("navn", comment=None)` | Viser verdien til en variabel (`navn = verdi`). |
-| `.check("navn", "betingelse", naar_sann, naar_usann, comment=None)` | `if`-sjekk som gir en tekst. |
-| `.matrix("navn", [[…], […]], comment=None)` | Matrise/vektor fra en liste av lister (fylles radvis). |
+| `.check("navn", "betingelse", naar_sann, naar_usann, comment=None, evaluate=None)` | `if`-sjekk som gir en tekst; `evaluate` viser også verdien under. |
+| `.matrix("navn", [[…], […]], comment=None, evaluate=None)` | Matrise/vektor fra en liste av lister (fylles radvis). |
 | `.spacer(h=20)` | Loddrett luft. |
 | `.save("sti.sm")` | Skriver `.sm`-fila. |
 
@@ -89,7 +89,7 @@ API-et skjer det naturlig fordi du skriver linjene i rekkefølge.
 |----------|---------|
 | Operatorer | `+ - * / ^`, sammenligning `< > <= >=`, logikk `&` `\|`, likning `==` (lagres som `≡`) |
 | Unær minus | `-x` |
-| Funksjoner | `navn(arg, …)` for **ethvert** navn — innebygd eller brukerdefinert. Antall argumenter telles automatisk (komma-separert), så variabel aritet virker (`round(x)`, `round(x, 2)`, `min(M)`, `min(a, b, c)`). |
+| Funksjoner | `navn(arg, …)` for **ethvert** navn — innebygd eller brukerdefinert. Antall argumenter telles automatisk (komma-separert), så variabel aritet virker (`round(x)`, `round(x, 2)`). `max`/`min` med flere argumenter bygges om til maks/min over en kolonnevektor: `max(a, b, c)` → `max(mat(a,b,c,3,1))`. `max(M)` (én matrise) står urørt. |
 | Enheter | tokens i `UNITS` (`m mm MPa GPa kN kg deg rad K W Hz day` …) — utvid med `Worksheet(units=...)` |
 | Strenger | `"tekst i doble anførselstegn"` |
 | Tilordning | `navn := uttrykk` |
